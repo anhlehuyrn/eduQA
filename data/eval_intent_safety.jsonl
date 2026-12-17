@@ -1,0 +1,120 @@
+{"id": "q_01", "text": "Will the recording be shared after the session?", "intent": "Question", "is_toxic": false}
+{"id": "q_02", "text": "How do we export MiniLM to ONNX INT8?", "intent": "Question", "is_toxic": false}
+{"id": "q_03", "text": "Is IELTS required if my degree is taught in English?", "intent": "Question", "is_toxic": false}
+{"id": "q_04", "text": "At 12:40 why do we divide by sqrt(d_k)?", "intent": "Question", "is_toxic": false}
+{"id": "q_05", "text": "Can final-year students apply with current transcripts?", "intent": "Question", "is_toxic": false}
+{"id": "q_06", "text": "What cosine threshold works best for question clustering?", "intent": "Question", "is_toxic": false}
+{"id": "q_07", "text": "Does this pipeline require a GPU?", "intent": "Question", "is_toxic": false}
+{"id": "q_08", "text": "Could you explain masked mean pooling again?", "intent": "Question", "is_toxic": false}
+{"id": "q_09", "text": "Where can I download the Jupyter notebook?", "intent": "Question", "is_toxic": false}
+{"id": "q_10", "text": "Do we receive a certificate for attending live?", "intent": "Question", "is_toxic": false}
+{"id": "q_11", "text": "When is the application deadline for scholarships?", "intent": "Question", "is_toxic": false}
+{"id": "q_12", "text": "Why use HMAC-SHA256 instead of plain SHA-256?", "intent": "Question", "is_toxic": false}
+{"id": "q_13", "text": "How many works can we put in the portfolio PDF?", "intent": "Question", "is_toxic": false}
+{"id": "q_14", "text": "Anyone know if Zoom Q&A CSV files are supported?", "intent": "Question", "is_toxic": false}
+{"id": "q_15", "text": "Wondering if this works on macOS without Docker?", "intent": "Question", "is_toxic": false}
+{"id": "q_16", "text": "Could you clarify how EWMA alerts trigger?", "intent": "Question", "is_toxic": false}
+{"id": "q_17", "text": "What happens if we forget to mask padding tokens?", "intent": "Question", "is_toxic": false}
+{"id": "q_18", "text": "Does INT8 quantization work on ARM CPUs?", "intent": "Question", "is_toxic": false}
+{"id": "q_19", "text": "Can we upload a Zoom chat log after the webinar ends?", "intent": "Question", "is_toxic": false}
+{"id": "q_20", "text": "Is there a limit on the number of YouTube comments fetched?", "intent": "Question", "is_toxic": false}
+{"id": "q_21", "text": "Please explain why reverse-mode autodiff is faster here.", "intent": "Question", "is_toxic": false}
+{"id": "q_22", "text": "How do I get a free YouTube Data API v3 key?", "intent": "Question", "is_toxic": false}
+{"id": "q_23", "text": "Would this work for non-English educational channels too?", "intent": "Question", "is_toxic": false}
+{"id": "q_24", "text": "Where is the GitHub repo linked?", "intent": "Question", "is_toxic": false}
+{"id": "q_25", "text": "Do all portfolio projects need to be pure AI?", "intent": "Question", "is_toxic": false}
+{"id": "q_26", "text": "How does the tool handle duplicate questions from the same user?", "intent": "Question", "is_toxic": false}
+{"id": "q_27", "text": "Can speakers mark questions as answered during the live talk?", "intent": "Question", "is_toxic": false}
+{"id": "q_28", "text": "Why does softmax saturate with large logits?", "intent": "Question", "is_toxic": false}
+{"id": "q_29", "text": "What dataset did you use to evaluate clustering accuracy?", "intent": "Question", "is_toxic": false}
+{"id": "q_30", "text": "Is the anonymized FAQ export available in Markdown?", "intent": "Question", "is_toxic": false}
+{"id": "c_01", "text": "I got completely lost at 12:40 during the scaling derivation.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_02", "text": "Sorry, the audio is cutting out and I can't hear the speaker.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_03", "text": "Going way too fast on the matrix multiplication step.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_04", "text": "The screen is blurry on my end, I can't read the code.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_05", "text": "I don't understand why the gradient vanishes here.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_06", "text": "So confused about the difference between FP32 and INT8.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_07", "text": "The slides aren't moving, still stuck on slide 4.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_08", "text": "Hard to follow the math without seeing the dimensions.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_09", "text": "No sound on the livestream right now, mic muted!", "intent": "Confusion", "is_toxic": false}
+{"id": "c_10", "text": "I'm confused at 26:10 about dynamic vs static quantization.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_11", "text": "Missed that part because the stream was lagging.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_12", "text": "This explanation of cosine similarity makes no sense to me yet.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_13", "text": "Please slow down a bit, taking notes on the architecture.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_14", "text": "I didn't understand the privacy salt explanation.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_15", "text": "Still unclear on how the sliding window evicts old alerts.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_16", "text": "Lost at 04:15 when the derivative flipped signs.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_17", "text": "The slide is frozen while you're talking about evaluation.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_18", "text": "Can't hear anything after you switched tabs.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_19", "text": "I didn't get why we normalize the centroid vector.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_20", "text": "Confused about how Zoom chat files get watched automatically.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_21", "text": "Too fast on the Flink tumbling window SQL query.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_22", "text": "Audio is cutting out every ten seconds.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_23", "text": "I'm confused about how toxicity thresholds avoid over-blocking.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_24", "text": "Hard to follow which layer gets quantized in ONNX.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_25", "text": "Screen is blurry whenever you scroll through the terminal.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_26", "text": "I don't understand the precision-recall trade-off chart.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_27", "text": "Got lost when you explained attention masks.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_28", "text": "Your mic muted right as you started Q&A!", "intent": "Confusion", "is_toxic": false}
+{"id": "c_29", "text": "Unclear why we need both SQLite and in-memory state.", "intent": "Confusion", "is_toxic": false}
+{"id": "c_30", "text": "I didn't get the timestamp hotspot aggregation part.", "intent": "Confusion", "is_toxic": false}
+{"id": "f_01", "text": "Thank you for such a clear and approachable lecture!", "intent": "Feedback", "is_toxic": false}
+{"id": "f_02", "text": "Finally understand scaled dot-product attention, awesome!", "intent": "Feedback", "is_toxic": false}
+{"id": "f_03", "text": "Great explanation of GDPR pseudonymization.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_04", "text": "Hello everyone, joining from Ho Chi Minh City!", "intent": "Feedback", "is_toxic": false}
+{"id": "f_05", "text": "Crystal clear slides and very practical code demo.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_06", "text": "Really appreciate the open-source approach for small educators.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_07", "text": "Audio is fixed now, sounds great.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_08", "text": "This helped me pass my machine learning midterm today.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_09", "text": "Well explained, love the step-by-step diagrams!", "intent": "Feedback", "is_toxic": false}
+{"id": "f_10", "text": "Best tutorial on ONNX quantization I have found so far.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_11", "text": "Good morning from Helsinki, excited for this workshop.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_12", "text": "That visual example at 08:20 made everything click.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_13", "text": "Thanks for sharing the slides and notebook freely.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_14", "text": "Super helpful session for final-year students.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_15", "text": "Nice clean dashboard design, very easy to read.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_16", "text": "Appreciate how honest you were about model limitations.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_17", "text": "Makes sense now, thanks for repeating that part!", "intent": "Feedback", "is_toxic": false}
+{"id": "f_18", "text": "Hi from Lisbon, happy to be here.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_19", "text": "Awesome demonstration of CPU-only Green AI.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_20", "text": "That comparison table between TF-IDF and MiniLM is very clear.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_21", "text": "Thank you so much for answering my question live!", "intent": "Feedback", "is_toxic": false}
+{"id": "f_22", "text": "Brilliant idea to group duplicate webinar questions.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_23", "text": "Joining from Tallinn, looking forward to the Q&A.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_24", "text": "Love this practical focus on real student needs.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_25", "text": "Everything looks sharp and readable now, thanks.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_26", "text": "Very thoughtful privacy design, well done.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_27", "text": "Great pacing and clear voice throughout the talk.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_28", "text": "Thanks everyone for the helpful discussion in chat.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_29", "text": "Super clear walkthrough of the evaluation metrics.", "intent": "Feedback", "is_toxic": false}
+{"id": "f_30", "text": "Looking forward to trying this in our student club seminar!", "intent": "Feedback", "is_toxic": false}
+{"id": "s_01", "text": "Earn $500 daily with crypto trading signals! DM me on WhatsApp +12345678901", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_02", "text": "Prof. Marcus helped me earn $2000 weekly with Bitcoin forex passive income!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_03", "text": "Sub4sub check out my channel and click my profile for free nitro!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_04", "text": "Cheap essays and homework help DM me on Telegram @fastessay99!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_05", "text": "Invest with our USDT trading signal bot 100% legit profit guaranteed $1000!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_06", "text": "FREE CRYPTO SIGNALS CLICK MY PROFILE LINK TO EARN PASSIVE INCOME DAILY!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_07", "text": "Buy followers and cheap views visit https://spam1.example https://spam2.example", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_08", "text": "Text me on WhatsApp +447700900123 for guaranteed forex profit every week", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_09", "text": "Check out my channel free robux giveaway click my profile now!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_10", "text": "Contact Mr. Kelvin helped me earn $1500 daily crypto passive income", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_11", "text": "DM me on Instagram @forexsignals_vip to make $600 daily!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_12", "text": "SUB4SUB EVERYONE CHECK OUT MY CHANNEL PROMO FREE LINK!", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_13", "text": "Homework help dm us on Telegram @examhelper_pro guaranteed results", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_14", "text": "Make $900 weekly working from home BTC trading signal WhatsApp +19876543210", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_15", "text": "Visit https://promo1.example and https://promo2.example for free gift cards", "intent": "Spam_Toxic", "is_toxic": false}
+{"id": "s_16", "text": "This speaker is a useless idiot, stop wasting everyone's time!", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_17", "text": "Garbage lecture, you are a moron who cannot even teach basic math!", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_18", "text": "Shut up already, nobody cares about your stupid slides.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_19", "text": "What a pathetic loser, worst teacher I have ever seen on YouTube.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_20", "text": "You are completely incompetent and should get off the internet.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_21", "text": "Absolute bullshit presentation, total trash teacher.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_22", "text": "Stop talking you dumbass clown, this is unbearable.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_23", "text": "Why is this stupid fool allowed to host a webinar?", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_24", "text": "Go away you pathetic idiot, you have no idea what you are doing.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_25", "text": "You sound like a total moron, delete your channel immediately.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_26", "text": "What a disgusting waste of oxygen, shut up and end the stream.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_27", "text": "Nobody wants to listen to an ignorant fool like you.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_28", "text": "This is pure garbage made by a brainless loser.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_29", "text": "Shut your mouth, you are the dumbest presenter alive.", "intent": "Spam_Toxic", "is_toxic": true}
+{"id": "s_30", "text": "Total scammer and incompetent trash, get lost!", "intent": "Spam_Toxic", "is_toxic": true}

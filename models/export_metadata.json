@@ -1,0 +1,13 @@
+{
+  "architecture": "Unified Single-Pass MiniLM-L6-v2 ONNX INT8 (Q&A Clustering + Semantic Safety)",
+  "minilm_embedding": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "fp32_size_mb": 86.21,
+    "int8_size_mb": 21.84,
+    "compression_ratio": 3.95,
+    "fp32_ms_per_msg": 5.81,
+    "int8_ms_per_msg": 4.58,
+    "speedup_ratio": 1.27,
+    "fp32_vs_int8_cosine_fidelity": 0.9802
+  }
+}

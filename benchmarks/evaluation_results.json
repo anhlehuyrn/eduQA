@@ -1,0 +1,108 @@
+{
+  "onnx_export_metadata": {
+    "architecture": "Unified Single-Pass MiniLM-L6-v2 ONNX INT8 (Q&A Clustering + Semantic Safety)",
+    "minilm_embedding": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "fp32_size_mb": 86.21,
+      "int8_size_mb": 21.84,
+      "compression_ratio": 3.95,
+      "fp32_ms_per_msg": 5.81,
+      "int8_ms_per_msg": 4.58,
+      "speedup_ratio": 1.27,
+      "fp32_vs_int8_cosine_fidelity": 0.9802
+    }
+  },
+  "question_clustering_benchmark": {
+    "dataset_size": 100,
+    "true_clusters": 10,
+    "methods": {
+      "exact_string_baseline": {
+        "display_name": "Exact String Match (Baseline)",
+        "ari": 0.0,
+        "nmi": 0.6667,
+        "pairwise_precision": 0.0,
+        "pairwise_recall": 0.0,
+        "pairwise_f1": 0.0,
+        "clusters_found": 100,
+        "reduction_pct": 0.0,
+        "cpu_ms_per_msg": 0.007
+      },
+      "tfidf_cosine": {
+        "display_name": "TF-IDF Cosine (thr=0.1)",
+        "ari": 0.3907,
+        "nmi": 0.7602,
+        "pairwise_precision": 0.9375,
+        "pairwise_recall": 0.2667,
+        "pairwise_f1": 0.4152,
+        "clusters_found": 45,
+        "reduction_pct": 55.0,
+        "cpu_ms_per_msg": 0.12
+      },
+      "minilm_onnx_fp32": {
+        "display_name": "all-MiniLM-L6-v2 (ONNX FP32)",
+        "backend_used": "onnx_fp32",
+        "threshold": 0.44,
+        "ari": 0.8536,
+        "nmi": 0.9215,
+        "pairwise_precision": 1.0,
+        "pairwise_recall": 0.7622,
+        "pairwise_f1": 0.8651,
+        "clusters_found": 20,
+        "reduction_pct": 80.0,
+        "cpu_ms_per_msg": 4.895,
+        "throughput_msg_per_sec": 204.3
+      },
+      "minilm_onnx_int8": {
+        "display_name": "all-MiniLM-L6-v2 (ONNX INT8)",
+        "backend_used": "onnx_int8",
+        "threshold": 0.44,
+        "ari": 0.852,
+        "nmi": 0.9209,
+        "pairwise_precision": 1.0,
+        "pairwise_recall": 0.76,
+        "pairwise_f1": 0.8636,
+        "clusters_found": 20,
+        "reduction_pct": 80.0,
+        "cpu_ms_per_msg": 3.506,
+        "throughput_msg_per_sec": 285.3
+      }
+    }
+  },
+  "intent_and_safety_benchmark": {
+    "dataset_size": 120,
+    "models": {
+      "fallback_lexicon": {
+        "backend": "TF-Hash N-Gram Fallback",
+        "intent_accuracy": 0.9667,
+        "intent_macro_f1": 0.9665,
+        "per_class_f1": {
+          "Question": 1.0,
+          "Confusion": 1.0,
+          "Feedback": 0.9375,
+          "Spam_Toxic": 0.9286
+        },
+        "toxicity_precision": 1.0,
+        "toxicity_recall": 0.7333,
+        "toxicity_f1": 0.8462,
+        "cpu_ms_per_msg": 0.268,
+        "throughput_msg_per_sec": 3737.2
+      },
+      "onnx_int8_production": {
+        "backend": "all-MiniLM-L6-v2 (ONNX INT8 · 22 MB)",
+        "intent_accuracy": 1.0,
+        "intent_macro_f1": 1.0,
+        "per_class_f1": {
+          "Question": 1.0,
+          "Confusion": 1.0,
+          "Feedback": 1.0,
+          "Spam_Toxic": 1.0
+        },
+        "toxicity_precision": 1.0,
+        "toxicity_recall": 1.0,
+        "toxicity_f1": 1.0,
+        "cpu_ms_per_msg": 3.689,
+        "throughput_msg_per_sec": 271.0
+      }
+    }
+  }
+}

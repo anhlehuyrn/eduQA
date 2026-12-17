@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+.env
+.venv/
+venv/
+models/_hf_downloads/
+models/*/model_fp32.onnx
+models/*/model_int8.onnx
+*.log
+.DS_Store

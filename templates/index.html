@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQA Pulse — Educator &amp; Webinar Q&amp;A Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --bg: #F7F6F2;
+            --surface: #FFFFFF;
+            --surface-soft: #FAFAF8;
+            --border: #E7E5E0;
+            --border-strong: #D6D3CC;
+            --ink: #1C1917;
+            --ink-2: #44403C;
+            --muted: #78716C;
+            --teal: #0F766E;
+            --teal-soft: #F0FDFA;
+            --teal-border: #99F6E4;
+            --amber: #B45309;
+            --amber-soft: #FFFBEB;
+            --amber-border: #FDE68A;
+            --red: #B91C1C;
+            --red-soft: #FEF2F2;
+            --red-border: #FECACA;
+            --green: #15803D;
+            --green-soft: #F0FDF4;
+            --green-border: #BBF7D0;
+            --indigo: #4338CA;
+            --indigo-soft: #EEF2FF;
+            --indigo-border: #C7D2FE;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            margin: 0;
+            padding: 0 0 40px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+        /* Top Studio Navigation */
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .topbar-inner {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--teal);
+            color: #FFFFFF;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: -0.03em;
+        }
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+        .brand-sub {
+            font-size: 0.74rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .nav-tabs {
+            display: inline-flex;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .nav-tab {
+            border: none;
+            background: transparent;
+            color: var(--ink-2);
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+        .nav-tab:hover { color: var(--ink); background: rgba(255,255,255,0.7); }
+        .nav-tab.active {
+            background: var(--surface);
+            color: var(--teal);
+            box-shadow: 0 1px 3px rgba(28, 25, 23, 0.08);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn {
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.15s ease;
+        }
+        .btn:hover { background: var(--surface-soft); border-color: #A8A29E; }
+        .btn-teal {
+            background: var(--teal);
+            color: #FFFFFF;
+            border-color: var(--teal);
+        }
+        .btn-teal:hover { background: #0D635C; border-color: #0D635C; }
+
+        /* Page Container */
+        .page {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 18px 24px 0;
+        }
+
+        /* Session Header & Source Connector */
+        .session-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .session-title-wrap h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .trust-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 5px;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-2);
+        }
+        .pill-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+        .pill-teal  { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+        .pill-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+        .pill-red   { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+        .pill-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-border); }
+
+        .connector-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .connector-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+        .connector-bar input[type="text"], .connector-bar select {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-soft);
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-family: inherit;
+        }
+        .connector-bar input[type="text"] { width: 290px; max-width: 100%; }
+        .connector-bar input:focus, .connector-bar select:focus {
+            outline: 2px solid rgba(15, 118, 110, 0.2);
+            border-color: var(--teal);
+            background: #FFFFFF;
+        }
+        .v-sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+        .status-text { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
+
+        /* Editorial Horizontal Metrics Strip */
+        .metrics-strip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+        .metric-cell {
+            padding: 14px 18px;
+            border-right: 1px solid var(--border);
+        }
+        .metric-cell:last-child { border-right: none; }
+        .metric-k {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+        .metric-v {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin: 3px 0 2px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .metric-delta {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border: 1px solid var(--teal-border);
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+        .metric-sub { font-size: 0.77rem; color: var(--muted); }
+        .health-track {
+            height: 5px;
+            background: #ECEAE4;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .health-fill { height: 100%; width: 85%; background: var(--teal); transition: 0.35s ease; }
+
+        /* 2-Column Educator Studio Layout */
+        .studio-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+        @media (max-width: 1050px) {
+            .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+            .metric-cell { border-bottom: 1px solid var(--border); }
+            .studio-grid { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .panel + .panel { margin-top: 16px; }
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 11px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .panel-head h3 {
+            margin: 0;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        /* Filter Chips */
+        .filter-group { display: flex; gap: 5px; }
+        .chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--ink-2);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .chip.active {
+            background: var(--ink);
+            color: #FFFFFF;
+            border-color: var(--ink);
+        }
+
+        /* Hero Question Cluster Cards */
+        #clusters-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 760px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .q-card {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 13px 15px;
+            background: var(--surface);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .q-card:hover {
+            border-color: var(--border-strong);
+            box-shadow: 0 2px 8px rgba(28, 25, 23, 0.05);
+        }
+        .q-card.hot {
+            border-left: 4px solid var(--amber);
+            background: #FFFEFC;
+        }
+        .q-card.answered {
+            background: var(--surface-soft);
+            opacity: 0.68;
+        }
+        .q-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .q-rank {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--ink-2);
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            margin-top: 2px;
+        }
+        .q-card.hot .q-rank {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+        .q-body { flex: 1; min-width: 0; }
+        .q-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .demand-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 1px 8px;
+            border-radius: 6px;
+            background: var(--teal-soft);
+            color: var(--teal);
+            border: 1px solid var(--teal-border);
+        }
+        .q-card.hot .demand-tag {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: var(--amber-border);
+        }
+        .q-headline {
+            margin: 0;
+            font-size: 0.96rem;
+            font-weight: 650;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+        .q-card.answered .q-headline {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+        .ans-btn {
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--green-border);
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .ans-btn:hover { filter: brightness(0.96); }
+        .ans-btn.done {
+            background: var(--surface);
+            color: var(--muted);
+            border-color: var(--border-strong);
+        }
+
+        .paraphrases {
+            margin-top: 9px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.78rem;
+            color: var(--ink-2);
+        }
+        .p-line { display: flex; gap: 7px; align-items: baseline; }
+        .p-user { color: var(--teal); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+        .p-sim { color: var(--muted); font-size: 0.71rem; white-space: nowrap; }
+
+        /* Right Rail: Charts, Alerts & Anonymized Feed */
+        .chart-box { width: 100%; height: 220px; }
+        .intent-bars { display: flex; flex-direction: column; gap: 9px; }
+        .ibar-row { display: flex; flex-direction: column; gap: 3px; }
+        .ibar-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-2);
+        }
+        .ibar-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #EFECE6;
+            overflow: hidden;
+        }
+        .ibar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+        #alerts-box {
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .alert-card {
+            padding: 9px 11px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border);
+            border-left-width: 4px;
+            background: var(--surface-soft);
+        }
+        .alert-card.critical { border-left-color: var(--red); background: var(--red-soft); border-color: var(--red-border); }
+        .alert-card.warning  { border-left-color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
+        .alert-card.info     { border-left-color: var(--teal); background: var(--teal-soft); border-color: var(--teal-border); }
+        .alert-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.69rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+        #chat-box {
+            max-height: 230px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .feed-row {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            font-size: 0.8rem;
+            padding: 6px 8px;
+            border-radius: 8px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+        }
+        .feed-row.flagged { background: var(--red-soft); border-color: var(--red-border); }
+        .feed-user { color: var(--teal); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+        .feed-txt { flex: 1; color: var(--ink-2); word-break: break-word; }
+        .tag-sm {
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        /* Zoom Modal */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 25, 23, 0.45);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 16px;
+        }
+        .modal-bg.open { display: flex; }
+        .modal {
+            width: 100%;
+            max-width: 580px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 20px 50px rgba(28, 25, 23, 0.18);
+        }
+        .modal h2 { margin: 0 0 6px; font-size: 1.08rem; }
+        .modal textarea, .modal input[type="text"] {
+            width: 100%;
+            background: var(--surface-soft);
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            margin-top: 6px;
+        }
+        .modal-actions {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 22px;
+            background: var(--ink);
+            color: #FFFFFF;
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 0.81rem;
+            display: none;
+            z-index: 300;
+            box-shadow: 0 8px 24px rgba(28, 25, 23, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-mark">EQ</div>
+                <div>
+                    <div class="brand-title">EduQA Pulse</div>
+                    <div class="brand-sub">Educator &amp; Webinar Q&amp;A Studio</div>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" aria-label="Session mode">
+                <button class="nav-tab active" id="tab-webinar" onclick="switchReplay('webinar')">Webinar Q&amp;A Demo</button>
+                <button class="nav-tab" id="tab-lecture" onclick="switchReplay('lecture')">YouTube Lecture Demo</button>
+                <button class="nav-tab" id="tab-zoom" onclick="openZoomModal()">Zoom Chat (.txt / .csv)</button>
+            </nav>
+
+            <div class="top-actions">
+                <button class="btn" onclick="loadZoomSample()">Load Sample Zoom</button>
+                <a class="btn btn-teal" href="/export/faq.md" download>Export FAQ (.md)</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="session-banner">
+            <div class="session-title-wrap">
+                <h2 id="session-title">Loading session...</h2>
+                <div class="trust-pills">
+                    <span class="pill pill-green" id="privacy-badge">GDPR Pseudonymized (HMAC-SHA256)</span>
+                    <span class="pill pill-teal" id="model-badge">Loading ONNX INT8...</span>
+                    <span class="pill">Zero GPU · Local CPU</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector-bar">
+            <span class="connector-label">YouTube URL</span>
+            <input type="text" id="yt-url" placeholder="Paste any YouTube video or livestream URL / ID..." />
+            <select id="yt-mode">
+                <option value="comments">Video Comments (FAQ + Timestamps)</option>
+                <option value="live">Live Chat (Real-Time)</option>
+            </select>
+            <button class="btn btn-teal" onclick="submitYouTube()">Analyze</button>
+            <span class="status-text" id="status-note">Ready</span>
+        </div>
+
+        <section class="metrics-strip" aria-label="Session summary metrics">
+            <div class="metric-cell">
+                <div class="metric-k">Questions Consolidated</div>
+                <div class="metric-v">
+                    <span id="kpi-dedup">0 → 0</span>
+                    <span class="metric-delta" id="kpi-dedup-pct">-0%</span>
+                </div>
+                <div class="metric-sub">Duplicate learner questions merged</div>
+            </div>
+            <div class="metric-cell">
+                <div class="metric-k">Speaker Queue Status</div>
+                <div class="metric-v" id="kpi-open">0 open</div>
+                <div class="metric-sub" id="kpi-participants">0 answered · 0 attendees</div>
+            </div>
+            <div class="metric-cell">
+                <div class="metric-k">Learning Space Health</div>
+                <div class="metric-v" id="kpi-health">85.0 / 100</div>
+                <div class="health-track"><div class="health-fill" id="health-bar"></div></div>
+                <div class="metric-sub" id="kpi-safety" style="margin-top:4px;">0 spam · 0 toxic (advisory)</div>
+            </div>
+            <div class="metric-cell">
+                <div class="metric-k">Green AI CPU Latency</div>
+                <div class="metric-v" id="kpi-latency">0.0 ms</div>
+                <div class="metric-sub" id="kpi-backend">ONNX INT8 · single-pass CPU</div>
+            </div>
+        </section>
+
+        <section class="studio-grid">
+            <!-- Left Hero Column: Speaker Q&A Queue -->
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>Top Clustered Learner Questions</h3>
+                    <div class="filter-group">
+                        <button class="chip active" onclick="setFilter('all', this)">All</button>
+                        <button class="chip" onclick="setFilter('open', this)">Open</button>
+                        <button class="chip" onclick="setFilter('answered', this)">Answered</button>
+                    </div>
+                </div>
+                <div id="clusters-list">
+                    <div class="metric-sub">Waiting for incoming learner questions...</div>
+                </div>
+            </div>
+
+            <!-- Right Rail: Insights, Intent, Alerts, Feed -->
+            <div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3 id="chart-heading">Top Discussion Topics</h3>
+                        <span class="pill pill-indigo" id="chart-badge">Semantic Telemetry</span>
+                    </div>
+                    <div id="hotspot-chart" class="chart-box"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Message Intent Split</h3>
+                        <span class="metric-sub" id="total-msgs-label">0 messages</span>
+                    </div>
+                    <div class="intent-bars" id="intent-bars"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Advisory Speaker &amp; Safety Alerts</h3>
+                        <span class="pill pill-amber">Human-in-the-Loop</span>
+                    </div>
+                    <div id="alerts-box">
+                        <div class="metric-sub">No alerts triggered yet.</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>Anonymized Stream (PII-Scrubbed)</h3>
+                        <span class="pill pill-green">No Raw Names</span>
+                    </div>
+                    <div id="chat-box"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Zoom Upload / Paste / Live Watch Modal -->
+    <div class="modal-bg" id="zoom-modal">
+        <div class="modal">
+            <h2>Zoom Meeting / Webinar Chat Analyzer</h2>
+            <p class="metric-sub" style="margin-top:0;">
+                Zoom display names (<code>From Alice to Everyone:</code>) are immediately hashed via
+                salted <code>HMAC-SHA256</code> into <code>anon_xxxxxxxx</code> before any clustering or storage.
+            </p>
+            <div style="margin-top:12px;">
+                <label style="font-size:0.8rem; font-weight:700;">1. Upload Zoom Saved Chat (.txt) or Q&amp;A Report (.csv)</label><br/>
+                <input type="file" id="zoom-file" accept=".txt,.csv" style="margin-top:6px; font-size:0.8rem;" />
+            </div>
+            <div style="margin-top:12px;">
+                <label style="font-size:0.8rem; font-weight:700;">2. Or Paste Zoom Chat Lines Directly</label>
+                <textarea id="zoom-paste" rows="4" placeholder="14:02:11 From Student A to Everyone: Will the recording be shared?&#10;14:02:35 From Student B to Everyone: Can we download the slides after?"></textarea>
+            </div>
+            <div style="margin-top:12px;">
+                <label style="font-size:0.8rem; font-weight:700;">3. Or Live-Watch Local Zoom Auto-Save File</label>
+                <input type="text" id="zoom-watch-path" placeholder="C:\Users\...\Documents\Zoom\...\meeting_saved_chat.txt" />
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="closeZoomModal()">Cancel</button>
+                <button class="btn" onclick="startZoomWatch()">Live-Watch Path</button>
+                <button class="btn btn-teal" onclick="submitZoomUpload()">Analyze Zoom Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const hotspotChart = echarts.init(document.getElementById('hotspot-chart'));
+        let activeFilter = 'all';
+        let latestStats = null;
+
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.background = isError ? '#B91C1C' : '#1C1917';
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3400);
+        }
+
+        function setFilter(f, btn) {
+            activeFilter = f;
+            document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (latestStats) renderClusters(latestStats.question_clusters || []);
+        }
+
+        function setActiveTab(mode) {
+            document.getElementById('tab-webinar').classList.toggle('active', mode === 'replay_webinar');
+            document.getElementById('tab-lecture').classList.toggle('active', mode === 'replay_lecture');
+            document.getElementById('tab-zoom').classList.toggle('active', mode === 'zoom_chat');
+        }
+
+        function openZoomModal() { document.getElementById('zoom-modal').classList.add('open'); }
+        function closeZoomModal() { document.getElementById('zoom-modal').classList.remove('open'); }
+
+        async function switchReplay(scenario) {
+            const res = await fetch('/mode/replay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ scenario })
+            });
+            const data = await res.json();
+            showToast(data.message || 'Switched mode');
+            fetchStats();
+        }
+
+        async function submitYouTube() {
+            const url = document.getElementById('yt-url').value.trim();
+            const mode = document.getElementById('yt-mode').value;
+            if (!url) { showToast('Please paste a YouTube URL or video ID.', true); return; }
+            const ep = mode === 'live' ? '/ingest/youtube_live' : '/ingest/youtube_comments';
+            showToast(mode === 'live' ? 'Connecting to YouTube Live...' : 'Fetching YouTube comments...');
+            const res = await fetch(ep, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url })
+            });
+            const data = await res.json();
+            showToast(data.message || 'Done', !res.ok);
+            fetchStats();
+        }
+
+        async function loadZoomSample() {
+            const res = await fetch('/ingest/zoom_sample', { method: 'POST' });
+            const data = await res.json();
+            showToast(data.message || 'Loaded Zoom sample', !res.ok);
+            fetchStats();
+        }
+
+        async function submitZoomUpload() {
+            const fileInput = document.getElementById('zoom-file');
+            const pasteText = document.getElementById('zoom-paste').value.trim();
+            let res;
+            if (fileInput.files && fileInput.files.length > 0) {
+                const fd = new FormData();
+                fd.append('file', fileInput.files[0]);
+                res = await fetch('/ingest/zoom_upload', { method: 'POST', body: fd });
+            } else if (pasteText) {
+                res = await fetch('/ingest/zoom_upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: pasteText, filename: 'pasted_zoom_chat.txt' })
+                });
+            } else {
+                showToast('Please select a file or paste Zoom chat lines.', true);
+                return;
+            }
+            const data = await res.json();
+            showToast(data.message || 'Analyzed Zoom chat', !res.ok);
+            if (res.ok) { closeZoomModal(); fetchStats(); }
+        }
+
+        async function startZoomWatch() {
+            const p = document.getElementById('zoom-watch-path').value.trim();
+            if (!p) { showToast('Enter local path to meeting_saved_chat.txt', true); return; }
+            const res = await fetch('/ingest/zoom_watch', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ path: p })
+            });
+            const data = await res.json();
+            showToast(data.message || 'Watching file', !res.ok);
+            if (res.ok) { closeZoomModal(); fetchStats(); }
+        }
+
+        async function toggleAnswered(clusterId, newState) {
+            const res = await fetch(`/clusters/${encodeURIComponent(clusterId)}/answer`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ answered: newState })
+            });
+            if (res.ok) {
+                showToast(newState ? 'Marked question as Answered.' : 'Reopened question.');
+                fetchStats();
+            }
+        }
+
+        function renderClusters(clusters) {
+            const container = document.getElementById('clusters-list');
+            container.textContent = '';
+
+            const filtered = clusters.filter(c => {
+                if (activeFilter === 'open') return !c.answered;
+                if (activeFilter === 'answered') return c.answered;
+                return true;
+            });
+
+            if (!filtered.length) {
+                const empty = document.createElement('div');
+                empty.className = 'metric-sub';
+                empty.textContent = 'No question clusters match this filter yet.';
+                container.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach((c, idx) => {
+                const card = document.createElement('article');
+                card.className = 'q-card' + (c.answered ? ' answered' : (c.ask_count >= 3 ? ' hot' : ''));
+
+                const row = document.createElement('div');
+                row.className = 'q-row';
+
+                const rank = document.createElement('div');
+                rank.className = 'q-rank mono';
+                rank.textContent = `#${idx + 1}`;
+
+                const body = document.createElement('div');
+                body.className = 'q-body';
+
+                const meta = document.createElement('div');
+                meta.className = 'q-meta';
+
+                const demand = document.createElement('span');
+                demand.className = 'demand-tag';
+                demand.textContent = `${c.ask_count}× asked · ${c.unique_askers} attendee${c.unique_askers === 1 ? '' : 's'}`;
+                meta.appendChild(demand);
+
+                if (c.is_confusion) {
+                    const cTag = document.createElement('span');
+                    cTag.className = 'pill pill-amber';
+                    cTag.textContent = 'Confusion Point';
+                    meta.appendChild(cTag);
+                }
+
+                (c.video_timestamps || []).forEach(ts => {
+                    const tTag = document.createElement('span');
+                    tTag.className = 'pill pill-indigo mono';
+                    tTag.textContent = `@ ${ts}`;
+                    meta.appendChild(tTag);
+                });
+
+                const headline = document.createElement('p');
+                headline.className = 'q-headline';
+                headline.textContent = c.representative_question;
+
+                body.appendChild(meta);
+                body.appendChild(headline);
+
+                const samples = (c.sample_questions || []).filter(s => s.text !== c.representative_question);
+                if (samples.length > 0) {
+                    const pbox = document.createElement('div');
+                    pbox.className = 'paraphrases';
+                    samples.slice(0, 4).forEach(s => {
+                        const line = document.createElement('div');
+                        line.className = 'p-line';
+                        const u = document.createElement('span');
+                        u.className = 'p-user mono';
+                        u.textContent = s.user_hash;
+                        const txt = document.createElement('span');
+                        txt.textContent = `“${s.text}”`;
+                        const sim = document.createElement('span');
+                        sim.className = 'p-sim mono';
+                        sim.textContent = `sim ${s.similarity}`;
+                        line.appendChild(u);
+                        line.appendChild(txt);
+                        line.appendChild(sim);
+                        pbox.appendChild(line);
+                    });
+                    body.appendChild(pbox);
+                }
+
+                const btn = document.createElement('button');
+                btn.className = 'ans-btn' + (c.answered ? ' done' : '');
+                btn.textContent = c.answered ? 'Reopen' : 'Mark Answered ✓';
+                btn.onclick = () => toggleAnswered(c.cluster_id, !c.answered);
+
+                row.appendChild(rank);
+                row.appendChild(body);
+                row.appendChild(btn);
+                card.appendChild(row);
+                container.appendChild(card);
+            });
+        }
+
+        function renderIntentBars(ic, total) {
+            const box = document.getElementById('intent-bars');
+            box.textContent = '';
+            const denom = Math.max(total || 1, 1);
+            const items = [
+                { label: 'Learner Questions', value: ic.Question || 0, color: '#0F766E' },
+                { label: 'Confusion / Tech Issues', value: ic.Confusion || 0, color: '#D97706' },
+                { label: 'Constructive Feedback', value: ic.Feedback || 0, color: '#15803D' },
+                { label: 'Spam / Toxic (Filtered)', value: ic.Spam_Toxic || 0, color: '#B91C1C' }
+            ];
+            items.forEach(it => {
+                const pct = Math.round((it.value / denom) * 100);
+                const row = document.createElement('div');
+                row.className = 'ibar-row';
+
+                const head = document.createElement('div');
+                head.className = 'ibar-head';
+                const l = document.createElement('span');
+                l.textContent = it.label;
+                const r = document.createElement('span');
+                r.className = 'mono';
+                r.textContent = `${it.value} (${pct}%)`;
+                head.appendChild(l);
+                head.appendChild(r);
+
+                const track = document.createElement('div');
+                track.className = 'ibar-track';
+                const fill = document.createElement('div');
+                fill.className = 'ibar-fill';
+                fill.style.width = `${pct}%`;
+                fill.style.background = it.color;
+                track.appendChild(fill);
+
+                row.appendChild(head);
+                row.appendChild(track);
+                box.appendChild(row);
+            });
+        }
+
+        function renderAlerts(alerts) {
+            const box = document.getElementById('alerts-box');
+            box.textContent = '';
+            if (!alerts || !alerts.length) {
+                const d = document.createElement('div');
+                d.className = 'metric-sub';
+                d.textContent = 'No alerts triggered yet. Monitoring repeated FAQs, spam floods, and toxicity.';
+                box.appendChild(d);
+                return;
+            }
+            alerts.forEach(a => {
+                const item = document.createElement('div');
+                item.className = `alert-card ${a.severity || 'info'}`;
+                const top = document.createElement('div');
+                top.className = 'alert-top';
+                const t1 = document.createElement('span');
+                t1.textContent = a.alert_type;
+                const t2 = document.createElement('span');
+                t2.className = 'mono';
+                t2.textContent = a.ts_iso;
+                top.appendChild(t1);
+                top.appendChild(t2);
+                const msg = document.createElement('div');
+                msg.textContent = a.message;
+                item.appendChild(top);
+                item.appendChild(msg);
+                box.appendChild(item);
+            });
+        }
+
+        function renderChat(messages) {
+            const box = document.getElementById('chat-box');
+            box.textContent = '';
+            const styleMap = {
+                Question: { bg: '#F0FDFA', fg: '#0F766E' },
+                Confusion: { bg: '#FFFBEB', fg: '#B45309' },
+                Feedback: { bg: '#F0FDF4', fg: '#15803D' },
+                Spam_Toxic: { bg: '#FEF2F2', fg: '#B91C1C' }
+            };
+            (messages || []).slice().reverse().slice(0, 35).forEach(m => {
+                const row = document.createElement('div');
+                row.className = 'feed-row' + (m.intent === 'Spam_Toxic' ? ' flagged' : '');
+
+                const u = document.createElement('span');
+                u.className = 'feed-user mono';
+                u.textContent = m.user_hash;
+
+                const tag = document.createElement('span');
+                tag.className = 'tag-sm';
+                const st = styleMap[m.intent] || styleMap.Feedback;
+                tag.style.background = st.bg;
+                tag.style.color = st.fg;
+                tag.textContent = m.intent === 'Spam_Toxic' ? (m.is_toxic ? 'Toxic' : 'Spam') : m.intent;
+
+                const txt = document.createElement('span');
+                txt.className = 'feed-txt';
+                txt.textContent = m.content;
+
+                row.appendChild(u);
+                row.appendChild(tag);
+                row.appendChild(txt);
+                box.appendChild(row);
+            });
+        }
+
+        function renderHotspotChart(data) {
+            const hotspots = data.timestamp_hotspots || [];
+            if (hotspots.length > 0) {
+                document.getElementById('chart-heading').textContent = 'Lecture Timestamp Confusion Hotspots';
+                document.getElementById('chart-badge').textContent = 'Video Timeline';
+                hotspotChart.setOption({
+                    backgroundColor: 'transparent',
+                    tooltip: { trigger: 'axis' },
+                    grid: { left: 36, right: 14, top: 18, bottom: 34 },
+                    xAxis: {
+                        type: 'category',
+                        data: hotspots.map(h => h.label),
+                        axisLine: { lineStyle: { color: '#D6D3CC' } },
+                        axisLabel: { color: '#44403C', fontSize: 10.5 }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        minInterval: 1,
+                        axisLabel: { color: '#78716C' },
+                        splitLine: { lineStyle: { color: '#EFECE6' } }
+                    },
+                    series: [{
+                        name: 'Learner Questions',
+                        type: 'bar',
+                        barMaxWidth: 36,
+                        data: hotspots.map(h => h.count),
+                        itemStyle: { color: '#4338CA', borderRadius: [5, 5, 0, 0] }
+                    }]
+                }, true);
+            } else {
+                document.getElementById('chart-heading').textContent = 'Top Discussion Topics';
+                document.getElementById('chart-badge').textContent = 'Keywords';
+                const kws = (data.top_keywords || []).slice(0, 7);
+                hotspotChart.setOption({
+                    backgroundColor: 'transparent',
+                    tooltip: { trigger: 'axis' },
+                    grid: { left: 84, right: 18, top: 10, bottom: 24 },
+                    xAxis: {
+                        type: 'value',
+                        minInterval: 1,
+                        axisLabel: { color: '#78716C' },
+                        splitLine: { lineStyle: { color: '#EFECE6' } }
+                    },
+                    yAxis: {
+                        type: 'category',
+                        inverse: true,
+                        data: kws.map(k => k[0]),
+                        axisLine: { lineStyle: { color: '#D6D3CC' } },
+                        axisLabel: { color: '#1C1917', fontSize: 11 }
+                    },
+                    series: [{
+                        type: 'bar',
+                        barMaxWidth: 18,
+                        data: kws.map(k => k[1]),
+                        itemStyle: { color: '#0F766E', borderRadius: [0, 5, 5, 0] }
+                    }]
+                }, true);
+            }
+        }
+
+        async function fetchStats() {
+            try {
+                const res = await fetch('/stats');
+                const d = await res.json();
+                latestStats = d;
+
+                document.getElementById('session-title').textContent = d.session_title;
+                document.getElementById('model-badge').textContent = d.nlp_model;
+                document.getElementById('status-note').textContent = `${d.status_message} · ${d.updated_at}`;
+                document.getElementById('total-msgs-label').textContent = `${d.total_messages} messages`;
+                setActiveTab(d.source_mode);
+
+                const totalQ = d.question_count || 0;
+                const uniqC = d.unique_question_clusters || 0;
+                const ansC = d.answered_clusters || 0;
+                const openC = Math.max(0, uniqC - ansC);
+
+                document.getElementById('kpi-dedup').textContent = `${totalQ} → ${uniqC}`;
+                document.getElementById('kpi-dedup-pct').textContent = `-${d.dedup_reduction_pct || 0}%`;
+                document.getElementById('kpi-open').textContent = `${openC} open`;
+                document.getElementById('kpi-participants').textContent =
+                    `${ansC} answered · ${d.unique_participants || 0} anonymized attendees`;
+
+                const hs = d.health_score ?? 85;
+                document.getElementById('kpi-health').textContent = `${hs} / 100`;
+                const hb = document.getElementById('health-bar');
+                hb.style.width = `${hs}%`;
+                hb.style.background = hs >= 75 ? '#0F766E' : (hs >= 50 ? '#D97706' : '#B91C1C');
+                document.getElementById('kpi-safety').textContent =
+                    `${d.spam_count || 0} spam · ${d.toxic_count || 0} toxic (advisory)`;
+
+                document.getElementById('kpi-latency').textContent = `${d.inference_ms_per_msg || 0} ms`;
+                document.getElementById('kpi-backend').textContent =
+                    `${d.embedding_backend} · single-pass CPU`;
+
+                renderClusters(d.question_clusters || []);
+                renderHotspotChart(d);
+                renderIntentBars(d.intent_counts || {}, d.total_messages || 0);
+                renderAlerts(d.alerts || []);
+                renderChat(d.recent_chat || []);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.addEventListener('resize', () => hotspotChart.resize());
+        fetchStats();
+        setInterval(fetchStats, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{"id": "eq_001", "cluster_label": "slides_recording", "text": "Will the recording and slides be shared after the session?"}
+{"id": "eq_002", "cluster_label": "slides_recording", "text": "Can we download the presentation deck once the webinar ends?"}
+{"id": "eq_003", "cluster_label": "slides_recording", "text": "Where can I rewatch this talk later if I have to leave early?"}
+{"id": "eq_004", "cluster_label": "slides_recording", "text": "Are the slides going to be uploaded anywhere for attendees?"}
+{"id": "eq_005", "cluster_label": "slides_recording", "text": "Will the video replay link be emailed to registered participants?"}
+{"id": "eq_006", "cluster_label": "slides_recording", "text": "Could you share the slide deck PDF after the Q&A?"}
+{"id": "eq_007", "cluster_label": "slides_recording", "text": "Is this livestream being recorded so we can watch it again tomorrow?"}
+{"id": "eq_008", "cluster_label": "slides_recording", "text": "Where will the presentation slides and session recording be posted?"}
+{"id": "eq_009", "cluster_label": "slides_recording", "text": "Can attendees get a copy of the lecture deck afterwards?"}
+{"id": "eq_010", "cluster_label": "slides_recording", "text": "Will today's webinar video be uploaded to YouTube later?"}
+{"id": "eq_011", "cluster_label": "certificate", "text": "Do we get a certificate of attendance for joining today?"}
+{"id": "eq_012", "cluster_label": "certificate", "text": "Will attendees receive a participation certificate by email?"}
+{"id": "eq_013", "cluster_label": "certificate", "text": "Is there a certificate provided for webinar participants?"}
+{"id": "eq_014", "cluster_label": "certificate", "text": "How can I claim my attendance certificate after the workshop?"}
+{"id": "eq_015", "cluster_label": "certificate", "text": "Do you issue digital certificates for people attending live?"}
+{"id": "eq_016", "cluster_label": "certificate", "text": "Will we be given proof of attendance or a certificate for this event?"}
+{"id": "eq_017", "cluster_label": "certificate", "text": "Are certificates available for students who watch the live session?"}
+{"id": "eq_018", "cluster_label": "certificate", "text": "Where do I download my certificate of participation?"}
+{"id": "eq_019", "cluster_label": "certificate", "text": "Is a completion certificate included for today's webinar?"}
+{"id": "eq_020", "cluster_label": "certificate", "text": "Does attending this online workshop come with a certificate?"}
+{"id": "eq_021", "cluster_label": "english_waiver", "text": "Is IELTS mandatory if my undergraduate degree was taught fully in English?"}
+{"id": "eq_022", "cluster_label": "english_waiver", "text": "If my bachelor program is in English, can I waive the IELTS test?"}
+{"id": "eq_023", "cluster_label": "english_waiver", "text": "Does the English proficiency waiver apply if my university teaches in English?"}
+{"id": "eq_024", "cluster_label": "english_waiver", "text": "Can I submit a medium of instruction letter instead of TOEFL or IELTS?"}
+{"id": "eq_025", "cluster_label": "english_waiver", "text": "Are students from English-taught universities exempt from language tests?"}
+{"id": "eq_026", "cluster_label": "english_waiver", "text": "Do I still need to take IELTS if my courses were conducted in English?"}
+{"id": "eq_027", "cluster_label": "english_waiver", "text": "Is TOEFL waived for applicants whose bachelor degree is in English?"}
+{"id": "eq_028", "cluster_label": "english_waiver", "text": "Will an official English medium of instruction certificate replace IELTS?"}
+{"id": "eq_029", "cluster_label": "english_waiver", "text": "Do non-native speakers with English-taught degrees still need IELTS scores?"}
+{"id": "eq_030", "cluster_label": "english_waiver", "text": "Can language test requirements be waived with an English instruction degree?"}
+{"id": "eq_031", "cluster_label": "cpu_hardware", "text": "Do we need a GPU to run the open-source demo code on our laptops?"}
+{"id": "eq_032", "cluster_label": "cpu_hardware", "text": "Can this model run locally on a normal CPU laptop without a graphics card?"}
+{"id": "eq_033", "cluster_label": "cpu_hardware", "text": "Can I run the notebook on an old ThinkPad with only CPU?"}
+{"id": "eq_034", "cluster_label": "cpu_hardware", "text": "Is a dedicated NVIDIA GPU required or does CPU inference work smoothly?"}
+{"id": "eq_035", "cluster_label": "cpu_hardware", "text": "Will the quantized ONNX model run fast enough on a standard student laptop?"}
+{"id": "eq_036", "cluster_label": "cpu_hardware", "text": "Do I have to pay for cloud GPUs to execute this pipeline?"}
+{"id": "eq_037", "cluster_label": "cpu_hardware", "text": "How much RAM and CPU power do I need to run this without a GPU?"}
+{"id": "eq_038", "cluster_label": "cpu_hardware", "text": "Does the tool work completely offline on a regular laptop CPU?"}
+{"id": "eq_039", "cluster_label": "cpu_hardware", "text": "Can teachers use this software on basic school computers without GPUs?"}
+{"id": "eq_040", "cluster_label": "cpu_hardware", "text": "Is graphics hardware necessary, or is CPU-only execution supported?"}
+{"id": "eq_041", "cluster_label": "portfolio_limit", "text": "What is the maximum number of projects we can include in the skills portfolio?"}
+{"id": "eq_042", "cluster_label": "portfolio_limit", "text": "How many works are allowed inside the portfolio PDF?"}
+{"id": "eq_043", "cluster_label": "portfolio_limit", "text": "How many projects should we put in our portfolio submission?"}
+{"id": "eq_044", "cluster_label": "portfolio_limit", "text": "Is there a cap on the number of portfolio entries we may submit?"}
+{"id": "eq_045", "cluster_label": "portfolio_limit", "text": "What is the upper limit on projects listed in the application portfolio?"}
+{"id": "eq_046", "cluster_label": "portfolio_limit", "text": "Can we include more than five works in the skills portfolio document?"}
+{"id": "eq_047", "cluster_label": "portfolio_limit", "text": "How many case studies are permitted in the portfolio file?"}
+{"id": "eq_048", "cluster_label": "portfolio_limit", "text": "Are applicants restricted to a specific number of portfolio items?"}
+{"id": "eq_049", "cluster_label": "portfolio_limit", "text": "What is the allowed count of projects for the portfolio upload?"}
+{"id": "eq_050", "cluster_label": "portfolio_limit", "text": "Could you clarify how many works maximum fit in the portfolio?"}
+{"id": "eq_051", "cluster_label": "deadline", "text": "What is the final application deadline for scholarship applicants?"}
+{"id": "eq_052", "cluster_label": "deadline", "text": "When do scholarship applications close this year?"}
+{"id": "eq_053", "cluster_label": "deadline", "text": "When is the last day to submit all application documents?"}
+{"id": "eq_054", "cluster_label": "deadline", "text": "What date is the cutoff for submitting the Erasmus scholarship form?"}
+{"id": "eq_055", "cluster_label": "deadline", "text": "Until when can we upload our documents on the application portal?"}
+{"id": "eq_056", "cluster_label": "deadline", "text": "Is the scholarship submission deadline different from self-funded applicants?"}
+{"id": "eq_057", "cluster_label": "deadline", "text": "What exact day and time does the application window close?"}
+{"id": "eq_058", "cluster_label": "deadline", "text": "How much time is left before the final submission cutoff?"}
+{"id": "eq_059", "cluster_label": "deadline", "text": "When must all required files be submitted for scholarship consideration?"}
+{"id": "eq_060", "cluster_label": "deadline", "text": "What is the closing date for this intake's applications?"}
+{"id": "eq_061", "cluster_label": "github_code", "text": "Where can I download the Jupyter notebook and dataset used in this video?"}
+{"id": "eq_062", "cluster_label": "github_code", "text": "Is the Python code from this lecture available on GitHub?"}
+{"id": "eq_063", "cluster_label": "github_code", "text": "Where can I find the GitHub repository link for the live demo?"}
+{"id": "eq_064", "cluster_label": "github_code", "text": "Is the source code open-source and linked in the video description?"}
+{"id": "eq_065", "cluster_label": "github_code", "text": "Could you share the Colab notebook or repo link for this tutorial?"}
+{"id": "eq_066", "cluster_label": "github_code", "text": "Where do we get the sample scripts and datasets shown on screen?"}
+{"id": "eq_067", "cluster_label": "github_code", "text": "Is there a public GitHub repo where we can clone the project code?"}
+{"id": "eq_068", "cluster_label": "github_code", "text": "Can students access the full demo codebase after the lecture?"}
+{"id": "eq_069", "cluster_label": "github_code", "text": "Where is the link to the starter code repository?"}
+{"id": "eq_070", "cluster_label": "github_code", "text": "Will the Python scripts shown in the demo be published on GitHub?"}
+{"id": "eq_071", "cluster_label": "attention_scaling", "text": "Why do we divide the dot product by sqrt(d_k) in self-attention?"}
+{"id": "eq_072", "cluster_label": "attention_scaling", "text": "What happens to softmax gradients if we skip scaling by square root of d_k?"}
+{"id": "eq_073", "cluster_label": "attention_scaling", "text": "Why specifically sqrt(d_k) and not just dividing by d_k?"}
+{"id": "eq_074", "cluster_label": "attention_scaling", "text": "Why do large dot products cause the softmax function to saturate?"}
+{"id": "eq_075", "cluster_label": "attention_scaling", "text": "Could you explain the intuition behind the scaling factor in attention?"}
+{"id": "eq_076", "cluster_label": "attention_scaling", "text": "How does dividing by the square root of dimension stabilize attention gradients?"}
+{"id": "eq_077", "cluster_label": "attention_scaling", "text": "Why does variance of the query-key dot product grow with d_k?"}
+{"id": "eq_078", "cluster_label": "attention_scaling", "text": "What goes wrong during training if scaled dot-product attention isn't scaled?"}
+{"id": "eq_079", "cluster_label": "attention_scaling", "text": "Can you clarify why softmax produces tiny gradients for large inputs?"}
+{"id": "eq_080", "cluster_label": "attention_scaling", "text": "Why is the square root of key dimension needed before applying softmax?"}
+{"id": "eq_081", "cluster_label": "quantization_accuracy", "text": "How does dynamic INT8 quantization keep almost the same F1 score as FP32?"}
+{"id": "eq_082", "cluster_label": "quantization_accuracy", "text": "Why does converting weights from FP32 to INT8 barely reduce model accuracy?"}
+{"id": "eq_083", "cluster_label": "quantization_accuracy", "text": "How much accuracy do we lose when quantizing a Transformer to 8-bit integers?"}
+{"id": "eq_084", "cluster_label": "quantization_accuracy", "text": "Does 8-bit dynamic quantization degrade classification performance noticeably?"}
+{"id": "eq_085", "cluster_label": "quantization_accuracy", "text": "Why are neural network weights tolerant to INT8 compression?"}
+{"id": "eq_086", "cluster_label": "quantization_accuracy", "text": "How big is the quality drop between FP32 and INT8 ONNX models?"}
+{"id": "eq_087", "cluster_label": "quantization_accuracy", "text": "Can INT8 quantized models maintain similar F1 scores while shrinking 4x?"}
+{"id": "eq_088", "cluster_label": "quantization_accuracy", "text": "Does compressing RoBERTa or MiniLM to INT8 hurt embedding quality?"}
+{"id": "eq_089", "cluster_label": "quantization_accuracy", "text": "Why is INT8 quantization so effective without retraining the model?"}
+{"id": "eq_090", "cluster_label": "quantization_accuracy", "text": "What accuracy trade-off should we expect from dynamic INT8 quantization?"}
+{"id": "eq_091", "cluster_label": "privacy_hashing", "text": "Why do you use salted HMAC-SHA256 instead of plain SHA-256 for anonymizing usernames?"}
+{"id": "eq_092", "cluster_label": "privacy_hashing", "text": "How does salted HMAC-SHA256 protect learner identities from re-identification?"}
+{"id": "eq_093", "cluster_label": "privacy_hashing", "text": "Can someone reverse the anon_ hash back into the real YouTube username?"}
+{"id": "eq_094", "cluster_label": "privacy_hashing", "text": "Why is a secret deployment salt required when hashing user IDs?"}
+{"id": "eq_095", "cluster_label": "privacy_hashing", "text": "How do you prevent rainbow-table attacks on pseudonymized user hashes?"}
+{"id": "eq_096", "cluster_label": "privacy_hashing", "text": "Does the database ever store raw Zoom attendee names or only hashed IDs?"}
+{"id": "eq_097", "cluster_label": "privacy_hashing", "text": "How can you count unique attendees if all usernames are anonymized?"}
+{"id": "eq_098", "cluster_label": "privacy_hashing", "text": "Why is pseudonymization with HMAC better than keeping plain channel IDs?"}
+{"id": "eq_099", "cluster_label": "privacy_hashing", "text": "Is the anonymization irreversible without the secret environment salt?"}
+{"id": "eq_100", "cluster_label": "privacy_hashing", "text": "How does the pipeline stay aligned with GDPR data minimization?"}

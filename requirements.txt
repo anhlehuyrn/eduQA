@@ -1,0 +1,25 @@
+# EduQA Pulse - Privacy-Preserving Real-Time Q&A Clustering & Community Monitor
+# Core web server & HTTP clients
+flask>=3.0,<4.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0
+
+# Green AI: Quantized ONNX CPU Inference & Clustering
+numpy>=1.26,<3.0
+onnxruntime>=1.18,<2.0
+tokenizers>=0.19
+
+# Optional: Distributed Kafka transport
+# kafka-python-ng>=2.2,<3.0
+
+# Optional: Zero-API-key YouTube adapters (alternatively set YOUTUBE_API_KEY in .env)
+# youtube-comment-downloader>=0.1.76
+# pytchat>=0.5.5
+
+# Optional: One-time ONNX export & quantitative benchmarking (scripts/export_onnx.py & scripts/evaluate_models.py)
+# torch>=2.2
+# transformers>=4.40
+# onnx>=1.16
+# onnxscript>=0.1
+# scikit-learn>=1.4
+# matplotlib>=3.8

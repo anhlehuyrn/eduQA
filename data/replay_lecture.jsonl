@@ -1,0 +1,29 @@
+{"user_hash": "anon_a101b202", "content": "Best tutorial on backpropagation and attention I have seen all semester, thank you!", "likes": 48, "delay_sec": 0.22}
+{"user_hash": "anon_a102b203", "content": "At 04:15 why do we apply the chain rule backwards instead of computing derivatives forward?", "likes": 31, "delay_sec": 0.25}
+{"user_hash": "anon_a103b204", "content": "Wait I got totally lost at 12:40—why do we divide the dot product by sqrt(d_k)?", "likes": 85, "delay_sec": 0.25}
+{"user_hash": "anon_a104b205", "content": "Could you clarify 12:45? What happens to softmax gradients if we skip scaling by square root of d_k?", "likes": 42, "delay_sec": 0.25}
+{"user_hash": "anon_a105b206", "content": "At 12:52 I don't understand why large dot products make softmax saturate.", "likes": 29, "delay_sec": 0.25}
+{"user_hash": "anon_a106b207", "content": "Where can I download the Jupyter notebook and dataset used in this video?", "likes": 64, "delay_sec": 0.25}
+{"user_hash": "anon_a107b208", "content": "Is the Python code from this lecture available on GitHub?", "likes": 22, "delay_sec": 0.25}
+{"user_hash": "anon_a108b209", "content": "Thank you! The visual matrix shapes at 08:20 made everything click.", "likes": 19, "delay_sec": 0.22}
+{"user_hash": "anon_a109b210", "content": "At 04:22 can someone explain why reverse-mode autodiff is faster than forward-mode here?", "likes": 17, "delay_sec": 0.25}
+{"user_hash": "anon_a110b211", "content": "I am so confused at 26:10 about why INT8 quantization barely drops accuracy.", "likes": 53, "delay_sec": 0.25}
+{"user_hash": "anon_a111b212", "content": "At 26:25 how does dynamic INT8 quantization keep almost the same F1 score as FP32?", "likes": 34, "delay_sec": 0.25}
+{"user_hash": "anon_a112b213", "content": "Prof. Alex helped me earn $2000 weekly with Bitcoin trading signal! WhatsApp +447700900123", "likes": 0, "delay_sec": 0.2}
+{"user_hash": "anon_a113b214", "content": "At 13:05 why specifically sqrt(d_k) and not just dividing by d_k?", "likes": 61, "delay_sec": 0.25}
+{"user_hash": "anon_a114b215", "content": "Do we need PyTorch installed to run the exported ONNX model on a laptop?", "likes": 27, "delay_sec": 0.25}
+{"user_hash": "anon_a115b216", "content": "Can we deploy the quantized ONNX model using only onnxruntime without PyTorch?", "likes": 15, "delay_sec": 0.25}
+{"user_hash": "anon_a116b217", "content": "At 18:10 why do we use mean pooling with the attention mask instead of just taking the [CLS] token?", "likes": 38, "delay_sec": 0.25}
+{"user_hash": "anon_a117b218", "content": "At 18:25 could you explain the difference between CLS pooling and masked mean pooling for embeddings?", "likes": 21, "delay_sec": 0.25}
+{"user_hash": "anon_a118b219", "content": "Garbage lecture, you are a moron who cannot even teach basic math!", "likes": 0, "delay_sec": 0.2}
+{"user_hash": "anon_a119b220", "content": "At 26:35 does INT8 quantization work on both Intel and Apple Silicon CPUs?", "likes": 18, "delay_sec": 0.25}
+{"user_hash": "anon_a120b221", "content": "Please link the slides and Colab notebook in the description!", "likes": 33, "delay_sec": 0.25}
+{"user_hash": "anon_a121b222", "content": "At 12:38 I had to pause three times—the scaling factor in self-attention is still unclear.", "likes": 24, "delay_sec": 0.25}
+{"user_hash": "anon_a122b223", "content": "Crystal clear explanation of cosine similarity! Helped me pass my quiz today.", "likes": 41, "delay_sec": 0.22}
+{"user_hash": "anon_a123b224", "content": "At 04:30 why do we store intermediate activations during the forward pass?", "likes": 14, "delay_sec": 0.25}
+{"user_hash": "anon_a124b225", "content": "At 18:30 what happens if we forget to mask out [PAD] tokens during mean pooling?", "likes": 19, "delay_sec": 0.25}
+{"user_hash": "anon_a125b226", "content": "Cheap essays and homework help DM me on Telegram @fastessay99 guaranteed A+!", "likes": 0, "delay_sec": 0.2}
+{"user_hash": "anon_a126b227", "content": "What cosine similarity threshold works best for merging duplicate student questions?", "likes": 26, "delay_sec": 0.25}
+{"user_hash": "anon_a127b228", "content": "How should we choose the cosine threshold so unrelated questions don't merge together?", "likes": 16, "delay_sec": 0.25}
+{"user_hash": "anon_a128b229", "content": "At 26:15 can you also show the energy or latency benchmark comparing FP32 vs INT8?", "likes": 28, "delay_sec": 0.25}
+{"user_hash": "anon_a129b230", "content": "You explain complex deep learning concepts in such an approachable way, appreciate it!", "likes": 37, "delay_sec": 0.22}
