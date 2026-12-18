@@ -39,9 +39,9 @@ from privacy import pseudonymize_user, scrub_pii
 
 logger = logging.getLogger(__name__)
 
-# Matches standard YouTube URLs or raw 11-char video IDs
+# Matches standard YouTube URLs (watch, live, shorts, embed, youtu.be) or raw 11-char IDs
 _YT_ID_RE = re.compile(
-    r"(?:(?:v=|youtu\.be/|youtube\.com/live/|youtube\.com/embed/|youtube\.com/shorts/)([A-Za-z0-9_-]{11})|^([A-Za-z0-9_-]{11})$)"
+    r"(?:(?:[?&]v=|youtu\.be/|youtube\.com/live/|youtube\.com/embed/|youtube\.com/shorts/)([A-Za-z0-9_-]{11})|^([A-Za-z0-9_-]{11})$)"
 )
 
 # Zoom saved chat patterns:
@@ -321,7 +321,26 @@ def fetch_youtube_video_comments(
     # Path B: Optional zero-key `youtube-comment-downloader` if installed
     try:
         from youtube_comment_downloader import SORT_BY_POPULAR, YoutubeCommentDownloader
+    except ImportError as exc:
+        raise RuntimeError(
+            "No YOUTUBE_API_KEY configured in .env and optional package "
+            "'youtube-comment-downloader' is not installed. Set YOUTUBE_API_KEY "
+            "or run: pip install youtube-comment-downloader"
+        ) from exc
 
+    # Best-effort real video title via public YouTube oEmbed endpoint
+    try:
+        oe = requests.get(
+            "https://www.youtube.com/oembed",
+            params={"url": f"https://www.youtube.com/watch?v={video_id}", "format": "json"},
+            timeout=6,
+        )
+        if oe.status_code == 200:
+            title = oe.json().get("title") or title
+    except Exception:
+        pass
+
+    try:
         downloader = YoutubeCommentDownloader()
         gen = downloader.get_comments(video_id, sort_by=SORT_BY_POPULAR)
         for idx, c in enumerate(gen):
@@ -337,13 +356,21 @@ def fetch_youtube_video_comments(
             )
             if ev:
                 events.append(ev)
-        return video_id, title, events
-    except ImportError as exc:
+    except requests.exceptions.RequestException as exc:
         raise RuntimeError(
-            "No YOUTUBE_API_KEY configured in .env and optional package "
-            "'youtube-comment-downloader' is not installed. Set YOUTUBE_API_KEY "
-            "or run: pip install youtube-comment-downloader"
+            "Cannot reach YouTube from Python (network/SSL blocked). "
+            "If you are using a VPN/proxy, enable TUN/System Proxy mode or set "
+            "HTTPS_PROXY=http://127.0.0.1:<port> in .env and restart app.py."
         ) from exc
+    except Exception as exc:
+        raise RuntimeError(f"Failed to fetch YouTube comments: {exc}") from exc
+
+    if not events:
+        raise RuntimeError(
+            f"No comments retrieved for video {video_id} (comments may be disabled, "
+            "or YouTube blocked the request — try setting YOUTUBE_API_KEY or HTTPS_PROXY in .env)."
+        )
+    return video_id, title, events
 
 
 def _parse_like_count(val: Any) -> int:

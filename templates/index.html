@@ -50,9 +50,6 @@
         .topbar {
             background: var(--surface);
             border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 50;
         }
         .topbar-inner {
             max-width: 1380px;
@@ -622,14 +619,15 @@
 
         <div class="connector-bar">
             <span class="connector-label">YouTube URL</span>
-            <input type="text" id="yt-url" placeholder="Paste any YouTube video or livestream URL / ID..." />
+            <input type="text" id="yt-url" placeholder="Paste any YouTube video or livestream URL / ID..." onkeydown="if(event.key==='Enter') submitYouTube()" />
             <select id="yt-mode">
                 <option value="comments">Video Comments (FAQ + Timestamps)</option>
                 <option value="live">Live Chat (Real-Time)</option>
             </select>
-            <button class="btn btn-teal" onclick="submitYouTube()">Analyze</button>
+            <button class="btn btn-teal" id="yt-analyze-btn" onclick="submitYouTube()">Analyze</button>
             <span class="status-text" id="status-note">Ready</span>
         </div>
+        <div id="yt-feedback" style="display:none; margin:-8px 0 14px; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:500;"></div>
 
         <section class="metrics-strip" aria-label="Session summary metrics">
             <div class="metric-cell">
@@ -783,20 +781,52 @@
             fetchStats();
         }
 
+        function setYtFeedback(msg, isError = false) {
+            const box = document.getElementById('yt-feedback');
+            if (!msg) { box.style.display = 'none'; return; }
+            box.textContent = msg;
+            box.style.display = 'block';
+            box.style.background = isError ? '#FEF2F2' : '#F0FDFA';
+            box.style.color = isError ? '#991B1B' : '#115E59';
+            box.style.border = isError ? '1px solid #FECACA' : '1px solid #99F6E4';
+        }
+
         async function submitYouTube() {
             const url = document.getElementById('yt-url').value.trim();
             const mode = document.getElementById('yt-mode').value;
-            if (!url) { showToast('Please paste a YouTube URL or video ID.', true); return; }
+            const btn = document.getElementById('yt-analyze-btn');
+            if (!url) {
+                setYtFeedback('Please paste a YouTube video or livestream URL (e.g. https://www.youtube.com/watch?v=...).', true);
+                showToast('Please paste a YouTube URL or video ID.', true);
+                return;
+            }
             const ep = mode === 'live' ? '/ingest/youtube_live' : '/ingest/youtube_comments';
-            showToast(mode === 'live' ? 'Connecting to YouTube Live...' : 'Fetching YouTube comments...');
-            const res = await fetch(ep, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url })
-            });
-            const data = await res.json();
-            showToast(data.message || 'Done', !res.ok);
-            fetchStats();
+            btn.disabled = true;
+            btn.textContent = mode === 'live' ? 'Connecting...' : 'Analyzing...';
+            setYtFeedback(mode === 'live' ? 'Connecting to YouTube Live Chat...' : 'Fetching & clustering YouTube comments (may take 5-15s)...', false);
+            try {
+                const res = await fetch(ep, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    setYtFeedback(data.message || 'Could not load YouTube video.', true);
+                    showToast(data.message || 'YouTube error', true);
+                } else {
+                    setYtFeedback(data.message || 'Done!', false);
+                    showToast(data.message || 'Done', false);
+                    fetchStats();
+                }
+            } catch (err) {
+                const msg = `Request failed: ${err.message || err}`;
+                setYtFeedback(msg, true);
+                showToast(msg, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Analyze';
+            }
         }
 
         async function loadZoomSample() {
